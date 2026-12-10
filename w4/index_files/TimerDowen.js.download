@@ -1,0 +1,39 @@
+//=================================mona deif==============================
+const COUNTER_KEY = 'my-counter';
+
+function countDown(i, callback) {
+  //callback = callback || function(){};
+  timer = setInterval(function() {
+    minutes = parseInt(i / 60, 10);
+    seconds = parseInt(i % 60, 10);
+
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    document.getElementById("displayDiv").innerHTML = 
+"Time left is  " + "0:" + minutes + ":" + seconds;
+
+
+if ((i--) > 0) 
+    {
+      window.sessionStorage.setItem(COUNTER_KEY, i);
+    } 
+
+else {
+      window.sessionStorage.removeItem(COUNTER_KEY);
+      clearInterval(timer);
+window.location.replace('http://umis.alexu.edu.eg/umisapp/registration/ed_login.aspx');
+
+      callback();
+    }
+
+  }, 1000);
+}
+
+window.onload = function() {
+  var countDownTime = window.sessionStorage.getItem(COUNTER_KEY) || 900;  //timer = 10 minits only
+  countDown(countDownTime, function() {
+    $('#myModal').modal('show');
+  });
+};
+    //========================================================================
